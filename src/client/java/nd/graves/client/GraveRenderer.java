@@ -47,7 +47,7 @@ public class GraveRenderer implements BlockEntityRenderer<GraveBlockEntity, Grav
 
 	@Override
 	public void extractRenderState(GraveBlockEntity grave, GraveRenderState state, float partialTicks, Vec3 cameraPos,
-			@Nullable ModelFeatureRenderer.CrumblingOverlay breakProgress) {
+			ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
 		BlockEntityRenderer.super.extractRenderState(grave, state, partialTicks, cameraPos, breakProgress);
 		state.name = grave.getOwnerName();
 		state.facing = grave.getBlockState().getValue(GraveBlock.FACING);
