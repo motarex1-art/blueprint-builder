@@ -1,0 +1,6 @@
+{
+  "block.ndgraves.grave": "قبر",
+  "message.ndgraves.grave_location": "قبرك في %s %s %s",
+  "message.ndgraves.died_on": "%s مات في %s",
+  "message.ndgraves.recovered": "رجعت لك أغراضك (+%s لفل)"
+}

@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "nd.graves.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "PlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

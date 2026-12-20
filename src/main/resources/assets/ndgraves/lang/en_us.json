@@ -1,0 +1,6 @@
+{
+  "block.ndgraves.grave": "Grave",
+  "message.ndgraves.grave_location": "Your grave is at %s %s %s",
+  "message.ndgraves.died_on": "%s died on %s",
+  "message.ndgraves.recovered": "You got your items back (+%s levels)"
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "ndgraves",
+  "version": "${version}",
+  "name": "ND Graves",
+  "description": "When you die, a grave keeps all your items. You lose 3 levels, the rest waits in the grave.",
+  "authors": ["Pic"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["nd.graves.NDGraves"],
+    "client": ["nd.graves.client.NDGravesClient"]
+  },
+  "mixins": ["ndgraves.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

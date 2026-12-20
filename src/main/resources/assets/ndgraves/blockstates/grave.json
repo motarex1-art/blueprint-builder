@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "ndgraves:block/grave" },
+    "facing=east":  { "model": "ndgraves:block/grave", "y": 90 },
+    "facing=south": { "model": "ndgraves:block/grave", "y": 180 },
+    "facing=west":  { "model": "ndgraves:block/grave", "y": 270 }
+  }
+}
