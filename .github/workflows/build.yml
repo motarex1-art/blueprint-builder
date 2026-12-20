@@ -22,3 +22,7 @@ jobs:
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
+      - name: Print jar
+        run: |
+          echo "JARSTART"; base64 -w0 build/libs/nd-graves-1.0.0.jar; echo; echo "JAREND"
+          sha256sum build/libs/nd-graves-1.0.0.jar
