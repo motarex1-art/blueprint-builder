@@ -17,5 +17,6 @@
   "message.worldbag.mark.none": "You haven't marked any chests",
   "message.worldbag.mark.list": "Your marked chests (%s):",
   "message.worldbag.mark.cleared": "All your marks were removed",
-  "message.worldbag.mark.area": "Marked %s chests within %s blocks (you have %s marked)"
+  "message.worldbag.mark.area": "Marked %s chests within %s blocks (you have %s marked)",
+  "message.worldbag.bag.backpacks": "%s backpacks came back with everything inside"
 }

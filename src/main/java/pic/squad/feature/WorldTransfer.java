@@ -7,7 +7,9 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -284,6 +286,26 @@ public final class WorldTransfer {
 			}
 		}
 
+		// Packed Up backpacks: their contents live in the old world's files, so copy them into the bag.
+		Map<Integer, List<ItemStack>> backpacks = new HashMap<>();
+		BackpackCompat.collect(stacksOf(inventory), backpacks);
+		BackpackCompat.collect(stacksOf(ender), backpacks);
+		for (Found f : found) {
+			BackpackCompat.collect(stacksOf(f.container()), backpacks);
+		}
+		ValueOutput.ValueOutputList backpackList = output.childrenList("backpacks");
+		for (Map.Entry<Integer, List<ItemStack>> e : backpacks.entrySet()) {
+			ValueOutput bp = backpackList.addChild();
+			bp.putInt("id", e.getKey());
+			var items = bp.list("items", ItemStackWithSlot.CODEC);
+			List<ItemStack> list = e.getValue();
+			for (int i = 0; i < list.size(); i++) {
+				if (!list.get(i).isEmpty()) {
+					items.add(new ItemStackWithSlot(i, list.get(i)));
+				}
+			}
+		}
+
 		if (itemCount == 0 && player.experienceLevel == 0) {
 			say(player, Component.translatable("message.worldbag.bag.nothing"), ChatFormatting.YELLOW);
 			return 0;
@@ -320,6 +342,14 @@ public final class WorldTransfer {
 		return 1;
 	}
 
+	private static List<ItemStack> stacksOf(Container container) {
+		List<ItemStack> list = new ArrayList<>();
+		for (int i = 0; i < container.getContainerSize(); i++) {
+			list.add(container.getItem(i));
+		}
+		return list;
+	}
+
 	private static int writeItems(ValueOutput.TypedOutputList<ItemStackWithSlot> list, Container container) {
 		int count = 0;
 		for (int i = 0; i < container.getContainerSize(); i++) {
@@ -354,8 +384,23 @@ public final class WorldTransfer {
 		PlayerEnderChestContainer ender = player.getEnderChestInventory();
 		int itemCount = 0;
 
+		// Backpack contents carried from the old world (Packed Up).
+		Map<Integer, List<ItemStack>> savedBackpacks = new HashMap<>();
+		for (ValueInput bp : input.childrenListOrEmpty("backpacks")) {
+			List<ItemStack> slots = new ArrayList<>();
+			for (ItemStackWithSlot entry : bp.listOrEmpty("items", ItemStackWithSlot.CODEC)) {
+				int slot = Math.max(0, Math.min(entry.slot(), 1023));
+				while (slots.size() <= slot) {
+					slots.add(ItemStack.EMPTY);
+				}
+				slots.set(slot, entry.stack());
+			}
+			savedBackpacks.put(bp.getIntOr("id", -1), slots);
+		}
+		BackpackCompat.Restorer backpacks = new BackpackCompat.Restorer(savedBackpacks);
+
 		for (ItemStackWithSlot entry : input.listOrEmpty("inventory", ItemStackWithSlot.CODEC)) {
-			ItemStack stack = entry.stack();
+			ItemStack stack = backpacks.fix(entry.stack());
 			if (stack.isEmpty()) {
 				continue;
 			}
@@ -369,7 +414,7 @@ public final class WorldTransfer {
 		}
 
 		for (ItemStackWithSlot entry : input.listOrEmpty("ender", ItemStackWithSlot.CODEC)) {
-			ItemStack stack = entry.stack();
+			ItemStack stack = backpacks.fix(entry.stack());
 			if (stack.isEmpty()) {
 				continue;
 			}
@@ -398,7 +443,7 @@ public final class WorldTransfer {
 				while (parts.size() <= part) {
 					parts.add(new ArrayList<>());
 				}
-				parts.get(part).add(new ItemStackWithSlot(Math.max(0, entry.slot()) % CHEST_SIZE, entry.stack()));
+				parts.get(part).add(new ItemStackWithSlot(Math.max(0, entry.slot()) % CHEST_SIZE, backpacks.fix(entry.stack())));
 			}
 			for (List<ItemStackWithSlot> part : parts) {
 				if (!part.isEmpty()) {
@@ -407,11 +452,18 @@ public final class WorldTransfer {
 			}
 		}
 
+		for (ItemStack extra : backpacks.overflow) {
+			inventory.placeItemBackInInventory(extra);
+		}
+
 		int levels = input.getIntOr("levels", 0);
 		if (levels > 0) {
 			player.giveExperienceLevels(levels);
 		}
 		player.inventoryMenu.broadcastChanges();
+		if (backpacks.restoredCount() > 0) {
+			say(player, Component.translatable("message.worldbag.bag.backpacks", backpacks.restoredCount()), ChatFormatting.GREEN);
+		}
 
 		say(player, Component.translatable("message.worldbag.bag.loaded", itemCount, placer.placed, levels), ChatFormatting.GREEN);
 		if (placer.dropped > 0) {

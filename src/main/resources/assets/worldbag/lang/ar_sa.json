@@ -17,5 +17,6 @@
   "message.worldbag.mark.none": "ما حددت ولا شيست",
   "message.worldbag.mark.list": "الشيستات اللي حددتها (%s):",
   "message.worldbag.mark.cleared": "انشالت كل تحديداتك",
-  "message.worldbag.mark.area": "تحدد %s شيست حولك في مسافة %s بلوك (صار عندك %s محدد)"
+  "message.worldbag.mark.area": "تحدد %s شيست حولك في مسافة %s بلوك (صار عندك %s محدد)",
+  "message.worldbag.bag.backpacks": "رجعت %s باك باك بكل اللي داخلها"
 }
