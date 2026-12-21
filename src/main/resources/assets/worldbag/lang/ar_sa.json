@@ -1,9 +1,20 @@
 {
-  "message.worldbag.bag.help": "/bag save - تحط أغراضك في شنطة تنقلها لعالم ثاني | /bag load - تطلعها",
-  "message.worldbag.bag.saved": "انحفظت الشنطة: %s غرض و %s لفل. افتح العالم الجديد واكتب /bag load",
-  "message.worldbag.bag.loaded": "رجعت لك %s غرض و %s لفل",
+  "message.worldbag.bag.help": "/bag mark - تحدد الشيست اللي تطالع فيه | /bag save - أغراضك | /bag save all - أغراضك + الشيستات المحددة | /bag load - في العالم الجديد | /bag list و /bag unmark و /bag clear",
+  "message.worldbag.bag.saved": "انحفظت الشنطة: %s غرض من %s شيست و %s لفل. افتح العالم الجديد واكتب /bag load",
+  "message.worldbag.bag.loaded": "رجعت لك %s غرض، وانحط حولك %s شيست، و %s لفل",
   "message.worldbag.bag.exists": "عندك شنطة محفوظة من قبل. سو /bag load أول",
   "message.worldbag.bag.none": "ما عندك شنطة محفوظة. سو /bag save في العالم القديم أول",
-  "message.worldbag.bag.nothing": "ما فيه شي ينحفظ: شنطتك والإندر تشست فاضيين",
-  "message.worldbag.bag.error": "صار خطأ في الشنطة وما ضاع شي. شيك اللوق"
+  "message.worldbag.bag.nothing": "ما فيه شي ينحفظ",
+  "message.worldbag.bag.missing": "%s شيست محدد ما لقيته (يمكن انكسر) وتخطيته",
+  "message.worldbag.bag.no_space": "ما فيه مكان لـ %s شيست، فأغراضها راحت لشنطتك (أو طاحت عند رجولك)",
+  "message.worldbag.bag.error": "صار خطأ في الشنطة وما ضاع شي. شيك اللوق",
+  "message.worldbag.mark.look": "طالع في شيست (قريب منك 6 بلوكات) أول",
+  "message.worldbag.mark.not_container": "هالبلوكة ما تشيل أغراض",
+  "message.worldbag.mark.already": "هالشيست محدد من قبل",
+  "message.worldbag.mark.added": "تحدد الشيست في %s %s %s (صار عندك %s محدد)",
+  "message.worldbag.mark.removed": "انشال التحديد من الشيست",
+  "message.worldbag.mark.not_marked": "هالشيست مو محدد",
+  "message.worldbag.mark.none": "ما حددت ولا شيست",
+  "message.worldbag.mark.list": "الشيستات اللي حددتها (%s):",
+  "message.worldbag.mark.cleared": "انشالت كل تحديداتك"
 }

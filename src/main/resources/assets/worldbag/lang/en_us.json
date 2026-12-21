@@ -1,9 +1,20 @@
 {
-  "message.worldbag.bag.help": "/bag save - put your items in a bag to take to another world | /bag load - take them out",
-  "message.worldbag.bag.saved": "Bag saved: %s items and %s levels. Open the new world and type /bag load",
-  "message.worldbag.bag.loaded": "Bag opened: %s items and %s levels are back",
+  "message.worldbag.bag.help": "/bag mark - mark the chest you look at | /bag save - inventory | /bag save all - inventory + marked chests | /bag load - in the new world | /bag list, /bag unmark, /bag clear",
+  "message.worldbag.bag.saved": "Bag saved: %s items from %s chests and %s levels. Open the new world and type /bag load",
+  "message.worldbag.bag.loaded": "Bag opened: %s items back, %s chests placed around you, %s levels",
   "message.worldbag.bag.exists": "You already have a saved bag. Use /bag load first",
   "message.worldbag.bag.none": "You have no saved bag. Use /bag save in the old world first",
-  "message.worldbag.bag.nothing": "Nothing to save: your inventory and ender chest are empty",
-  "message.worldbag.bag.error": "Something went wrong with the bag; nothing was lost. Check the log"
+  "message.worldbag.bag.nothing": "Nothing to save",
+  "message.worldbag.bag.missing": "%s marked chests are gone (broken?) and were skipped",
+  "message.worldbag.bag.no_space": "No room for %s chests, their items went to your inventory (or your feet)",
+  "message.worldbag.bag.error": "Something went wrong with the bag; nothing was lost. Check the log",
+  "message.worldbag.mark.look": "Look at a chest (within 6 blocks) first",
+  "message.worldbag.mark.not_container": "That block can't hold items",
+  "message.worldbag.mark.already": "This chest is already marked",
+  "message.worldbag.mark.added": "Chest marked at %s %s %s (you have %s marked)",
+  "message.worldbag.mark.removed": "Chest unmarked",
+  "message.worldbag.mark.not_marked": "This chest isn't marked",
+  "message.worldbag.mark.none": "You haven't marked any chests",
+  "message.worldbag.mark.list": "Your marked chests (%s):",
+  "message.worldbag.mark.cleared": "All your marks were removed"
 }

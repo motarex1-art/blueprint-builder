@@ -3,7 +3,7 @@
   "id": "worldbag",
   "version": "${version}",
   "name": "World Bag",
-  "description": "Move your items between worlds: /bag save in the old world, /bag load in the new one.",
+  "description": "Move your items between worlds: your inventory, ender chest, levels and the chests you mark.",
   "authors": [
     "Pic"
   ],
