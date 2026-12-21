@@ -1,5 +1,5 @@
 {
-  "message.worldbag.bag.help": "/bag mark - تحدد الشيست اللي تطالع فيه | /bag save - أغراضك | /bag save all - أغراضك + الشيستات المحددة | /bag load - في العالم الجديد | /bag list و /bag unmark و /bag clear",
+  "message.worldbag.bag.help": "/bag markarea - يحدد كل الشيستات حولك | /bag mark - الشيست اللي تطالع فيه | /bag save all - أغراضك + الشيستات المحددة | /bag load - في العالم الجديد | /bag list و /bag unmark و /bag clear",
   "message.worldbag.bag.saved": "انحفظت الشنطة: %s غرض من %s شيست و %s لفل. افتح العالم الجديد واكتب /bag load",
   "message.worldbag.bag.loaded": "رجعت لك %s غرض، وانحط حولك %s شيست، و %s لفل",
   "message.worldbag.bag.exists": "عندك شنطة محفوظة من قبل. سو /bag load أول",
@@ -16,5 +16,6 @@
   "message.worldbag.mark.not_marked": "هالشيست مو محدد",
   "message.worldbag.mark.none": "ما حددت ولا شيست",
   "message.worldbag.mark.list": "الشيستات اللي حددتها (%s):",
-  "message.worldbag.mark.cleared": "انشالت كل تحديداتك"
+  "message.worldbag.mark.cleared": "انشالت كل تحديداتك",
+  "message.worldbag.mark.area": "تحدد %s شيست حولك في مسافة %s بلوك (صار عندك %s محدد)"
 }

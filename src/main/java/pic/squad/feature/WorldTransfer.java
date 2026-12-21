@@ -10,6 +10,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -73,6 +75,10 @@ public final class WorldTransfer {
 								.then(Commands.literal("all").executes(ctx -> run(ctx.getSource(), Action.SAVE_ALL))))
 						.then(Commands.literal("load").executes(ctx -> run(ctx.getSource(), Action.LOAD)))
 						.then(Commands.literal("mark").executes(ctx -> run(ctx.getSource(), Action.MARK)))
+						.then(Commands.literal("markarea")
+								.executes(ctx -> markArea(ctx.getSource(), 8))
+								.then(Commands.argument("radius", IntegerArgumentType.integer(1, 32))
+										.executes(ctx -> markArea(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "radius")))))
 						.then(Commands.literal("unmark").executes(ctx -> run(ctx.getSource(), Action.UNMARK)))
 						.then(Commands.literal("list").executes(ctx -> run(ctx.getSource(), Action.LIST)))
 						.then(Commands.literal("clear").executes(ctx -> run(ctx.getSource(), Action.CLEAR)))));
@@ -155,6 +161,43 @@ public final class WorldTransfer {
 					removed ? ChatFormatting.YELLOW : ChatFormatting.RED);
 		}
 		return 1;
+	}
+
+	/** Marks every chest, barrel and shulker box within the radius around you (double chests count once). */
+	private static int markArea(CommandSourceStack source, int radius) {
+		ServerPlayer player = source.getPlayer();
+		if (player == null) {
+			source.sendFailure(Component.literal("Players only"));
+			return 0;
+		}
+		ServerLevel level = player.level();
+		ChestMarks marks = ChestMarks.get(level.getServer());
+		Set<GlobalPos> mine = marks.of(player.getUUID());
+		BlockPos center = player.blockPosition();
+		int added = 0;
+		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius))) {
+			if (!(level.getBlockEntity(pos) instanceof Container)) {
+				continue;
+			}
+			BlockState state = level.getBlockState(pos);
+			boolean storage = state.getBlock() instanceof ChestBlock
+					|| state.is(Blocks.BARREL)
+					|| state.getBlock() instanceof net.minecraft.world.level.block.ShulkerBoxBlock;
+			if (!storage) {
+				continue; // skip furnaces, hoppers, etc.
+			}
+			GlobalPos target = GlobalPos.of(level.dimension(), pos.immutable());
+			GlobalPos other = otherHalf(level, pos);
+			if (mine.contains(target) || (other != null && mine.contains(other))) {
+				continue;
+			}
+			marks.add(player.getUUID(), target);
+			level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6, 0.3, 0.3, 0.3, 0.0);
+			added++;
+		}
+		say(player, Component.translatable("message.worldbag.mark.area", added, radius, mine.size()),
+				added > 0 ? ChatFormatting.GREEN : ChatFormatting.YELLOW);
+		return added;
 	}
 
 	private static int list(ServerPlayer player) {

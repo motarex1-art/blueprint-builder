@@ -1,5 +1,5 @@
 {
-  "message.worldbag.bag.help": "/bag mark - mark the chest you look at | /bag save - inventory | /bag save all - inventory + marked chests | /bag load - in the new world | /bag list, /bag unmark, /bag clear",
+  "message.worldbag.bag.help": "/bag markarea - mark every chest around you | /bag mark - the chest you look at | /bag save all - inventory + marked chests | /bag load - in the new world | /bag list, /bag unmark, /bag clear",
   "message.worldbag.bag.saved": "Bag saved: %s items from %s chests and %s levels. Open the new world and type /bag load",
   "message.worldbag.bag.loaded": "Bag opened: %s items back, %s chests placed around you, %s levels",
   "message.worldbag.bag.exists": "You already have a saved bag. Use /bag load first",
@@ -16,5 +16,6 @@
   "message.worldbag.mark.not_marked": "This chest isn't marked",
   "message.worldbag.mark.none": "You haven't marked any chests",
   "message.worldbag.mark.list": "Your marked chests (%s):",
-  "message.worldbag.mark.cleared": "All your marks were removed"
+  "message.worldbag.mark.cleared": "All your marks were removed",
+  "message.worldbag.mark.area": "Marked %s chests within %s blocks (you have %s marked)"
 }
