@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "survivalsquad",
+  "version": "${version}",
+  "name": "Survival Squad",
+  "description": "Survival with friends: vein miner, team chest, hotbar auto-refill, creeper-safe builds, no farmland trampling, and moving items between worlds.",
+  "authors": ["Pic"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["pic.squad.SurvivalSquad"]
+  },
+  "mixins": ["survivalsquad.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
