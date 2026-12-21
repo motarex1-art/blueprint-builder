@@ -1,15 +1,18 @@
 {
   "schemaVersion": 1,
-  "id": "survivalsquad",
+  "id": "worldbag",
   "version": "${version}",
-  "name": "Survival Squad",
-  "description": "Survival with friends: vein miner, team chest, hotbar auto-refill, creeper-safe builds, no farmland trampling, and moving items between worlds.",
-  "authors": ["Pic"],
+  "name": "World Bag",
+  "description": "Move your items between worlds: /bag save in the old world, /bag load in the new one.",
+  "authors": [
+    "Pic"
+  ],
   "environment": "*",
   "entrypoints": {
-    "main": ["pic.squad.SurvivalSquad"]
+    "main": [
+      "pic.squad.WorldBag"
+    ]
   },
-  "mixins": ["survivalsquad.mixins.json"],
   "depends": {
     "fabricloader": ">=0.19.0",
     "minecraft": "~26.2",

@@ -1,0 +1,9 @@
+{
+  "message.worldbag.bag.help": "/bag save - تحط أغراضك في شنطة تنقلها لعالم ثاني | /bag load - تطلعها",
+  "message.worldbag.bag.saved": "انحفظت الشنطة: %s غرض و %s لفل. افتح العالم الجديد واكتب /bag load",
+  "message.worldbag.bag.loaded": "رجعت لك %s غرض و %s لفل",
+  "message.worldbag.bag.exists": "عندك شنطة محفوظة من قبل. سو /bag load أول",
+  "message.worldbag.bag.none": "ما عندك شنطة محفوظة. سو /bag save في العالم القديم أول",
+  "message.worldbag.bag.nothing": "ما فيه شي ينحفظ: شنطتك والإندر تشست فاضيين",
+  "message.worldbag.bag.error": "صار خطأ في الشنطة وما ضاع شي. شيك اللوق"
+}

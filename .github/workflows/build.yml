@@ -18,11 +18,11 @@ jobs:
       - run: ./gradlew build --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: Survival-Squad
+          name: World-Bag
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
       - name: Print jar
         run: |
-          echo "JARSTART"; base64 -w0 build/libs/survival-squad-1.0.0.jar; echo; echo "JAREND"
-          sha256sum build/libs/survival-squad-1.0.0.jar
+          echo "JARSTART"; base64 -w0 build/libs/world-bag-1.0.0.jar; echo; echo "JAREND"
+          sha256sum build/libs/world-bag-1.0.0.jar

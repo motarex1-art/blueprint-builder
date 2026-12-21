@@ -25,18 +25,18 @@ import net.minecraft.util.ProblemReporter;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.loader.api.FabricLoader;
 
-import pic.squad.SurvivalSquad;
+import pic.squad.WorldBag;
 
 /**
  * Moving to a new world:
  *   old world: /bag save  → your inventory, armor, offhand, ender chest and levels go into a bag file and leave you
  *   new world: /bag load  → everything comes back to you, the bag is used up
  *
- * Bags live in the game folder (survivalsquad_bags), not inside a world, so every world
+ * Bags live in the game folder (worldbag_bags), not inside a world, so every world
  * opened from the same game folder / server folder can read them.
  */
 public final class WorldTransfer {
-	private static final Path BAGS = FabricLoader.getInstance().getGameDir().resolve("survivalsquad_bags");
+	private static final Path BAGS = FabricLoader.getInstance().getGameDir().resolve("worldbag_bags");
 
 	private WorldTransfer() {
 	}
@@ -47,16 +47,12 @@ public final class WorldTransfer {
 						.then(Commands.literal("save").executes(ctx -> run(ctx.getSource(), true)))
 						.then(Commands.literal("load").executes(ctx -> run(ctx.getSource(), false)))
 						.executes(ctx -> {
-							ctx.getSource().sendSuccess(() -> Component.translatable("message.survivalsquad.bag.help"), false);
+							ctx.getSource().sendSuccess(() -> Component.translatable("message.worldbag.bag.help"), false);
 							return 1;
 						})));
 	}
 
 	private static int run(CommandSourceStack source, boolean save) {
-		if (!SurvivalSquad.CONFIG.worldTransfer) {
-			source.sendFailure(Component.translatable("message.survivalsquad.disabled"));
-			return 0;
-		}
 		ServerPlayer player = source.getPlayer();
 		if (player == null) {
 			source.sendFailure(Component.literal("Players only"));
@@ -65,8 +61,8 @@ public final class WorldTransfer {
 		try {
 			return save ? save(player) : load(player);
 		} catch (IOException e) {
-			SurvivalSquad.LOGGER.error("Bag {} failed for {}", save ? "save" : "load", player.getGameProfile().name(), e);
-			player.sendSystemMessage(Component.translatable("message.survivalsquad.bag.error").withStyle(ChatFormatting.RED));
+			WorldBag.LOGGER.error("Bag {} failed for {}", save ? "save" : "load", player.getGameProfile().name(), e);
+			player.sendSystemMessage(Component.translatable("message.worldbag.bag.error").withStyle(ChatFormatting.RED));
 			return 0;
 		}
 	}
@@ -78,7 +74,7 @@ public final class WorldTransfer {
 	private static int save(ServerPlayer player) throws IOException {
 		Path file = bagFile(player);
 		if (Files.exists(file)) {
-			player.sendSystemMessage(Component.translatable("message.survivalsquad.bag.exists").withStyle(ChatFormatting.RED));
+			player.sendSystemMessage(Component.translatable("message.worldbag.bag.exists").withStyle(ChatFormatting.RED));
 			return 0;
 		}
 
@@ -110,7 +106,7 @@ public final class WorldTransfer {
 		}
 
 		if (itemCount == 0 && player.experienceLevel == 0) {
-			player.sendSystemMessage(Component.translatable("message.survivalsquad.bag.nothing").withStyle(ChatFormatting.YELLOW));
+			player.sendSystemMessage(Component.translatable("message.worldbag.bag.nothing").withStyle(ChatFormatting.YELLOW));
 			return 0;
 		}
 
@@ -131,19 +127,19 @@ public final class WorldTransfer {
 		player.giveExperiencePoints(0); // sends the XP bar update
 		player.inventoryMenu.broadcastChanges();
 
-		player.sendSystemMessage(Component.translatable("message.survivalsquad.bag.saved", itemCount, levels).withStyle(ChatFormatting.GREEN));
+		player.sendSystemMessage(Component.translatable("message.worldbag.bag.saved", itemCount, levels).withStyle(ChatFormatting.GREEN));
 		return 1;
 	}
 
 	private static int load(ServerPlayer player) throws IOException {
 		Path file = bagFile(player);
 		if (!Files.exists(file)) {
-			player.sendSystemMessage(Component.translatable("message.survivalsquad.bag.none").withStyle(ChatFormatting.RED));
+			player.sendSystemMessage(Component.translatable("message.worldbag.bag.none").withStyle(ChatFormatting.RED));
 			return 0;
 		}
 
 		// Move the bag out first: if anything below fails, it can't be loaded twice,
-		// and a copy stays in survivalsquad_bags/used as a backup.
+		// and a copy stays in worldbag_bags/used as a backup.
 		Path used = BAGS.resolve("used");
 		Files.createDirectories(used);
 		Path backup = used.resolve(player.getUUID() + "-" + System.currentTimeMillis() + ".dat");
@@ -193,7 +189,7 @@ public final class WorldTransfer {
 		}
 		player.inventoryMenu.broadcastChanges();
 
-		player.sendSystemMessage(Component.translatable("message.survivalsquad.bag.loaded", itemCount, levels).withStyle(ChatFormatting.GREEN));
+		player.sendSystemMessage(Component.translatable("message.worldbag.bag.loaded", itemCount, levels).withStyle(ChatFormatting.GREEN));
 		return 1;
 	}
 }
