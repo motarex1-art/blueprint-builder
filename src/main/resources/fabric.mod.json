@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "farmclicker",
+  "version": "${version}",
+  "name": "Farm Clicker",
+  "description": "Hits the mob under your crosshair on every full attack cooldown. Made for XP and mob farms.",
+  "authors": [
+    "Pic"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "pic.farmclicker.FarmClicker"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,28 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - run: ./gradlew build --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Farm-Clicker
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+      - name: Print jar
+        run: |
+          echo "JARSTART"; base64 -w0 build/libs/farm-clicker-1.0.0.jar; echo; echo "JAREND"
+          sha256sum build/libs/farm-clicker-1.0.0.jar
