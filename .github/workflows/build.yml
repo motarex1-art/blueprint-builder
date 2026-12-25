@@ -19,14 +19,14 @@ jobs:
       - name: API dump
         if: always()
         run: |
-          J=$(find ~/.gradle/caches .gradle -name "minecraft-client*.jar" -o -name "minecraft-merged*.jar" -o -name "minecraft-common*.jar" 2>/dev/null | grep -v sources | head -5)
-          echo "$J"
-          for j in $J; do
-            for c in com.mojang.blaze3d.platform.InputConstants 'com.mojang.blaze3d.platform.InputConstants$Key' net.minecraft.client.KeyMapping net.minecraft.client.Minecraft net.minecraft.world.entity.LivingEntity; do
-              javap -cp "$j" -public "$c" 2>/dev/null | grep -iE "class |KeyMapping\(|screen|Screen|swing|SwingAnimation| R;| KEY_R|static .* [A-Z]+;|Type" | head -60
-            done
-          done
-          for j in $J; do unzip -l "$j" | grep -i "SwingAnimation" | head; done
+          j=$HOME/.gradle/caches/fabric-loom/26.4.1/minecraft-client.jar
+          javap -cp "$j" -public -s net.minecraft.client.Minecraft | grep -iE "screen|gui" | head -30
+          echo ---startAttack
+          javap -cp "$j" -p -c net.minecraft.client.Minecraft | awk '/startAttack\(/{f=1} f{print} /^$/{if(f)exit}' | grep -E "invoke|getfield|getstatic" | head -40
+          echo ---SwingAnimation
+          javap -cp "$j" -public net.minecraft.world.item.component.SwingAnimation | head -30
+          echo ---Gui
+          javap -cp "$j" -public net.minecraft.client.gui.Gui | grep -i screen | head
       - uses: actions/upload-artifact@v4
         with:
           name: Farm-Clicker
