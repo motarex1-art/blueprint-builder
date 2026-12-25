@@ -16,6 +16,17 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - run: ./gradlew build --stacktrace
+      - name: API dump
+        if: always()
+        run: |
+          J=$(find ~/.gradle/caches .gradle -name "minecraft-client*.jar" -o -name "minecraft-merged*.jar" -o -name "minecraft-common*.jar" 2>/dev/null | grep -v sources | head -5)
+          echo "$J"
+          for j in $J; do
+            for c in com.mojang.blaze3d.platform.InputConstants 'com.mojang.blaze3d.platform.InputConstants$Key' net.minecraft.client.KeyMapping net.minecraft.client.Minecraft net.minecraft.world.entity.LivingEntity; do
+              javap -cp "$j" -public "$c" 2>/dev/null | grep -iE "class |KeyMapping\(|screen|Screen|swing|SwingAnimation| R;| KEY_R|static .* [A-Z]+;|Type" | head -60
+            done
+          done
+          for j in $J; do unzip -l "$j" | grep -i "SwingAnimation" | head; done
       - uses: actions/upload-artifact@v4
         with:
           name: Farm-Clicker
