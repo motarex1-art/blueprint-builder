@@ -26,3 +26,22 @@ jobs:
         run: |
           echo "JARSTART"; base64 -w0 build/libs/farm-clicker-1.0.0.jar; echo; echo "JAREND"
           sha256sum build/libs/farm-clicker-1.0.0.jar
+
+  build-26-2:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: v26.2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - run: ./gradlew build --stacktrace
+      - name: Print jar
+        run: |
+          echo "JARSTART"; base64 -w0 build/libs/farm-clicker-1.0.0+26.2.jar; echo; echo "JAREND"
+          sha256sum build/libs/farm-clicker-1.0.0+26.2.jar
