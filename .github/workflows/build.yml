@@ -20,13 +20,11 @@ jobs:
         if: always()
         run: |
           j=$HOME/.gradle/caches/fabric-loom/26.4.1/minecraft-client.jar
-          javap -cp "$j" -public -s net.minecraft.client.Minecraft | grep -iE "screen|gui" | head -30
-          echo ---startAttack
-          javap -cp "$j" -p -c net.minecraft.client.Minecraft | awk '/startAttack\(/{f=1} f{print} /^$/{if(f)exit}' | grep -E "invoke|getfield|getstatic" | head -40
-          echo ---SwingAnimation
-          javap -cp "$j" -public net.minecraft.world.item.component.SwingAnimation | head -30
-          echo ---Gui
-          javap -cp "$j" -public net.minecraft.client.gui.Gui | grep -i screen | head
+          javap -cp "$j" -p -c net.minecraft.client.Minecraft | awk '/startAttack\(/{f=1} f{print} /^$/{if(f)exit}' | grep -E "invoke|getfield|getstatic" | sed -n '40,90p'
+          echo ---KeyMapping
+          javap -cp "$j" -public net.minecraft.client.KeyMapping
+          echo ---Options
+          javap -cp "$j" -public net.minecraft.client.Options | grep -i "keyAttack\|pauseOnLostFocus"
       - uses: actions/upload-artifact@v4
         with:
           name: Farm-Clicker
