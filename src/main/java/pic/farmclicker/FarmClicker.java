@@ -10,6 +10,11 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.protocol.game.ServerboundPunchPacket;
+import net.minecraft.world.item.component.AttackRange;
+import net.minecraft.world.item.component.PiercingWeapon;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -37,7 +42,6 @@ public class FarmClicker implements ClientModInitializer {
 	public void onInitializeClient() {
 		toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.farmclicker.toggle",
-				InputConstants.Type.KEYSYM,
 				InputConstants.KEY_R,
 				KeyMapping.Category.MISC));
 
@@ -66,7 +70,7 @@ public class FarmClicker implements ClientModInitializer {
 			return;
 		}
 		// Paused while any screen (inventory, chat, pause menu) is open.
-		if (mc.screen != null) {
+		if (mc.gui.screen() != null) {
 			return;
 		}
 
@@ -92,8 +96,20 @@ public class FarmClicker implements ClientModInitializer {
 			return;
 		}
 
+		// Same steps as a normal left click (Minecraft.startAttack).
+		SwingAnimation animation = held.getAttackAnimation();
+		PiercingWeapon piercing = held.get(DataComponents.PIERCING_WEAPON);
+		if (piercing != null) {
+			mc.gameMode.piercingAttack(animation, piercing);
+			return;
+		}
+		AttackRange range = held.get(DataComponents.ATTACK_RANGE);
+		if (range != null && !range.isInRange(player, hit.getLocation())) {
+			return;
+		}
 		mc.gameMode.attack(player, target);
-		player.swing(InteractionHand.MAIN_HAND);
+		player.swing(InteractionHand.MAIN_HAND, animation, false);
+		player.connection.send(ServerboundPunchPacket.INSTANCE);
 	}
 
 	private static boolean shouldAttack(Entity target) {
