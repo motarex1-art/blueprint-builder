@@ -16,11 +16,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - run: ./gradlew build --stacktrace
-      - name: API dump
-        if: always()
-        run: |
-          j=$HOME/.gradle/caches/fabric-loom/26.4.1/minecraft-client.jar
-          javap -cp "$j" -p -c net.minecraft.client.Minecraft | awk '/startAttack\(/{f=1} f{print} /^$/{if(f)exit}' | sed -n '/ 140:/,/ 400:/p' | grep -vE "aload_0$" | head -120
       - uses: actions/upload-artifact@v4
         with:
           name: Farm-Clicker
